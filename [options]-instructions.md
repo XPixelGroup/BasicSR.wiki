@@ -15,35 +15,37 @@
 //########################################
 //# datasets
 //########################################
-  ,"datasets": [{ // training dataset
-    "name": "ImageNet"
-    ,"data_type": "img" // "img" | "bin"
-    ,"mode": "LRHRref"
-    ,"phase": "train"   // "train" | "val" | "test"
-    ,"dataroot_HR": "/mnt/SSD/xtwang/ImageNet_train"
-    ,"dataroot_LR": null
-    ,"subset_file": "/mnt/SSD/xtwang/BasicSR_datasets/ImageNet_list.txt"
-    ,"dataroot_ref": null
+  ,"datasets": {
+    "train": { // "train" | "val" | "test"
+      "name": "ImageNet"
+      ,"data_type": "img" // "img" | "bin"
+      ,"mode": "LRHRref"
+      ,"dataroot_HR": "/mnt/SSD/xtwang/ImageNet_train"
+      ,"dataroot_LR": null
+      ,"subset_file": "/mnt/SSD/xtwang/BasicSR_datasets/ImageNet_list.txt"
+      ,"dataroot_ref": null
 
-    ,"use_shuffle": true
-    ,"n_workers": 8
-    ,"batch_size": 16
-    ,"HR_size": 128
-    ,"scale": 4
-    ,"use_flip": true    // horizontal flip
-    ,"use_rot": true
-    ,"reverse": false     // reverse LR and HR
-  }, { // validation dataset
-    "name": "val"
-    ,"data_type": "img"
-    ,"mode": "LRHRref"
-    ,"phase": "val"
-    ,"dataroot_HR": "/mnt/SSD/xtwang/BasicSR_datasets/val"
-    ,"dataroot_LR": "/mnt/SSD/xtwang/BasicSR_datasets/val_bicLR"
-    ,"scale": 4
-    ,"metric_mode": "rgb" // "rgb" | "y", calculate psnr and ssim in y or color channels
-    ,"reverse": false     // reverse LR and HR
-  }]
+      ,"use_shuffle": true
+      ,"n_workers": 8
+      ,"batch_size": 16
+      ,"HR_size": 128
+      ,"scale": 4
+      ,"use_flip": true    // horizontal flip
+      ,"use_rot": true
+      ,"reverse": false     // reverse LR and HR
+    }
+    ,"val": { // validation dataset
+      "name": "val"
+      ,"data_type": "img"
+      ,"mode": "LRHRref"
+      ,"phase": "val"
+      ,"dataroot_HR": "/mnt/SSD/xtwang/BasicSR_datasets/val"
+      ,"dataroot_LR": "/mnt/SSD/xtwang/BasicSR_datasets/val_bicLR"
+      ,"scale": 4
+      ,"metric_mode": "rgb" // "rgb" | "y", calculate psnr and ssim in y or color channels
+      ,"reverse": false     // reverse LR and HR
+    }
+  }
 
 //########################################
 //# path
