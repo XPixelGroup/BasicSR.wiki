@@ -9,6 +9,7 @@
 
 {
   "name":"debug_000_exp_name"  // 'debug' denotes dubeg mode
+  ,"use_tb_logger": true       // use tensorboard_logger or not
   ,"model":"sr"                // "sr" | "srgan"
   ,"gpu_ids": [0]              // please use `export CUDA_VISIBLE_DEVICES=0` in termimal
   
