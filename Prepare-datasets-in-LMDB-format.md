@@ -1,29 +1,24 @@
-We organize the training datasets in [LDMB](https://lmdb.readthedocs.io/en/release/) (Lightning Memory-Mapped Database) format for **faster IO speed**. <br/>
+We organize the training datasets in [LMDB](https://lmdb.readthedocs.io/en/release/) (Lightning Memory-Mapped Database) format for **faster IO speed**. If you do not want to use LMDB, you can also use the **image folder**.<br/>
 Besides the standard lmdb folder, we add an extra `meta_info.pkl` file to record the **meta information** of the dataset, such as the dataset name, keys and resolution of each image in the dataset.
 
-Take the REDS dataset for example, the folder structure and meta information are as follows:
+Take the DIV2K dataset for example, the folder structure and meta information are as follows:
 #### folder structure
 ```
-- train_sharp_wval.lmdb
+- DIV2K800_sub.lmdb
 |--- data.mdb
 |--- lock.mdb
 |--- meta_info.pkl
 ``` 
 #### meta information in `meta_info.pkl`
-`meta_info.pkl` is a python-pickled dict. If all the images in the lmdb file have the same resolution, Only one copy of `resolution` is stored. Otherwise, each key has its corresponding `resolution`.
+`meta_info.pkl` is a python-pickled dict. If all the images in the lmdb file have the same resolution, only one copy of `resolution` is stored. Otherwise, each key has its corresponding `resolution`.
 
 |     Key    |                           Value                           |
 |:----------:|:---------------------------------------------------------:|
-|    name    |                `REDS_train_sharp_wval`                    |
-|    keys    |   [ `000_00000000`, `000_00000001`, ..., `269_00000099` ] |
-| resolution |                       [ `3_720_1280` ]                    |
+|    name    |                `DIV2K800_sub_GT`                    |
+|    keys    |   [ `0001_s001`, `0001_s002`, ..., `0800_s040` ] |
+| resolution |                       [ `3_480_480` ]                    |
 
-
-### Data and model preparation
-The common **SR datasets** can be found in [Datasets](#datasets). Detailed data preparation can be seen in [`codes/data`](https://github.com/xinntao/BasicSR/tree/master/codes/data).
-
-
-# Datasets
+# Download Datasets
 Several common SR datasets are list below. 
 
 <table>
@@ -78,7 +73,7 @@ Several common SR datasets are list below.
   <tr>
     <td rowspan="3">2K Resolution</td>
     <td><a href="https://data.vision.ee.ethz.ch/cvl/DIV2K/">DIV2K</a></td>
-    <td><sub>proposed in <a href="http://www.vision.ee.ethz.ch/ntire17/">NTIRE17</a>(800 train and 100 validation)</sub></td>
+    <td><sub>proposed in <a href="http://www.vision.ee.ethz.ch/ntire17/">NTIRE17</a> (800 train and 100 validation)</sub></td>
     <td rowspan="3"><a href="https://drive.google.com/drive/folders/1B-uaxvV9qeuQ-t7MFiN1oEdA6dKnj2vW?usp=sharing">Google Drive</a></td>
     <td rowspan="3"><a href="https://pan.baidu.com/s/1CFIML6KfQVYGZSNFrhMXmA">Baidu Drive</a></td>
   </tr>
@@ -111,3 +106,10 @@ Several common SR datasets are list below.
     <td rowspan="2"><a href="https://pan.baidu.com/s/1gYv4tSJk_RVCbCq4B6UxNQ">Baidu Drive</a></td>
   </tr>
 </table>
+
+# How to Prepare
+Take the DIV2K dataset for example: (DIV2K dataset is usually used for training SR models)
+
+1. Since DIV2K images are large, we first crop them to sub-images using [`codes/scripts/extract_subimgs_single.py`](https://github.com/xinntao/BasicSR/blob/master/codes/scripts/extract_subimgs_single.py). 
+1. Generate LR images using Matlab with [`codes/scripts/generate_mod_LR_bic.m`](https://github.com/xinntao/BasicSR/blob/master/codes/scripts/generate_mod_LR_bic.m). If you already have LR images, you can skip this step. Please make sure the LR and HR folders have the same number of images.
+1. Generate .lmdb file using [`codes/scripts/create_lmdb.py`](https://github.com/xinntao/BasicSR/blob/master/codes/scripts/create_lmdb.py). You need to run separately for LR and GT images.
