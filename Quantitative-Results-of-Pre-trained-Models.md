@@ -7,7 +7,7 @@ MATLAB bicubic downsampling is used. *#Scale* pixels are cropped during evaluati
 
 | Model | # Params. | Test on | DIV2K<sup>1</sup> | Set5| Set14 | BSD100 | Urban100 |
 |--- |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| MSRResNetx4 | 1.52M | RGB | 28.987 | 30.293 | 26.802 |26.228 | 24.609|
-|  |   | Y  | 30.445 | 32.233 | 28.603 |27.576 |26.118 |
+| MSRResNetx4 | 1.52M | RGB | 29.000 | 30.288 | 26.839 |26.247 | 24.622|
+|  |   | Y  | 30.458 | 32.221 | 28.643 |27.596 |26.131 |
 
 <sup>1</sup> DIV2K 0801 ~ 0900 validation images.
