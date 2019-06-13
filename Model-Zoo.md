@@ -1,9 +1,9 @@
 # Pretrained models
-We provide some pretrained models. More details about the pretrained models, please see [`experiments/pretrained_models`](https://github.com/xinntao/BasicSR/tree/master/experiments/pretrained_models).
+Pre-trained models can be downloaded from [here](https://drive.google.com/open?id=1cw-dEpAdwpuQdEC7WJhITwjrn2Tr-hqd)
 
 You can put the downloaded models in the `experiments/pretrained_models` folder.
 
-
+<!--
 <table>
   <tr>
     <th>Name</th>
@@ -60,3 +60,5 @@ You can put the downloaded models in the `experiments/pretrained_models` folder.
     <td><a href="">Baidu Drive</a></td>
   </tr>
 </table>
+
+-->
