@@ -15,7 +15,7 @@ There are usually two formats:
 
 
 ## RGB <--> BGR
-The cv2 package reads image in **HxWxC, RGB** channels. We can use the following two flags to convert between them.
+The cv2 package reads image in **HxWxC, BGR** channels. We can use the following two flags to convert between them.
 
 - cv2.RGB2BGR
 - cv2.BGR2RGB
